@@ -272,10 +272,20 @@ jobs:
           APKSHA: ${{ steps.describe.outputs.apk_sha256 }}
           APKBYTES: ${{ steps.describe.outputs.apk_bytes }}
 
+      # Also on a manual run, not only on a tag.
+      #
+      # A tag is the tidy way to record a release, but it is also the one step
+      # of this whole path that cannot be done from a phone in two taps — and
+      # the artifacts of a manual run arrive as a zip, which an Android browser
+      # cannot usefully open. So a manual run now publishes a Release too, and
+      # names the tag after the build. "Actions → Release → Run workflow" is
+      # then the entire release process, and the .aab and .apk come down as
+      # single files.
       - name: GitHub Release
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('v1.0.{0}', steps.describe.outputs.version_code) }}
           name: ${{ steps.describe.outputs.version_name }}
           body: |
             versionCode `${{ steps.describe.outputs.version_code }}` · commit `${{ steps.describe.outputs.git_sha }}`

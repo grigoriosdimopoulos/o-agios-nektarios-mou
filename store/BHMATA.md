@@ -240,15 +240,12 @@ Firebase Console → **Project settings** → *Your apps* → διάλεξε
 μπορεί. Δοκιμάζεις τον ίδιο κώδικα από το ίδιο build, που είναι όσο κοντά
 πηγαίνει.
 
-<https://github.com/grigoriosdimopoulos/o-agios-nektarios-mou/releases/new>
+<https://github.com/grigoriosdimopoulos/o-agios-nektarios-mou/actions/workflows/release.yml>
 
-- **Choose a tag** → γράψε `v1.0.0` → **Create new tag on publish**
-- Title: `1.0.0`
-- Την περιγραφή **άφησέ τη κενή** — τη γράφει το build
-- **Publish release**
+**Run workflow** → **Run workflow**. Τίποτα άλλο· τα πεδία έχουν ήδη σωστές
+προεπιλογές.
 
-Αυτό ξεκινάει το χτίσιμο:
-<https://github.com/grigoriosdimopoulos/o-agios-nektarios-mou/actions>
+Το tag το φτιάχνει μόνο του, με το όνομα της έκδοσης που θα βγει.
 
 Παίρνει ~10 λεπτά. Τρέχει τα unit tests, συγκρίνει 118 renders οθονών και τα
 241 tests των κανόνων **πριν** υπογράψει οτιδήποτε.
@@ -526,9 +523,9 @@ site.
 
 # Μετά: κάθε ενημέρωση
 
-Μια νέα έκδοση είναι **δύο πατήματα**: φτιάχνεις tag στο
-<https://github.com/grigoriosdimopoulos/o-agios-nektarios-mou/releases/new>
-και κατεβάζεις το `.aab` για το Play.
+Μια νέα έκδοση είναι **δύο πατήματα**: *Actions* → **Release** →
+**Run workflow**, και μετά κατεβάζεις το `.aab` από τη σελίδα του release για
+το Play.
 
 Αν θέλεις να φεύγει και **μόνο του**, χρειάζεται ένα ακόμα κλειδί: Play Console
 → **Setup** → **API access** → φτιάξε λογαριασμό υπηρεσίας, δώσ' του δικαίωμα

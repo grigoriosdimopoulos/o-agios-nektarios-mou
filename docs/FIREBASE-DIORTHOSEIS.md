@@ -121,7 +121,8 @@ dist/agios-nektarios.apk → 95:AD:51:7D:8D:DD:60:F3:63:7F:96:54:0E:15:D9:EA:93:
 ξαναδιαβάζει τη ρύθμιση, και ξαναδοκίμασε.
 
 **7. Αν ακόμα αποτυγχάνει:** βγάλε νέα έκδοση με tag `v1.0.1` από
-<https://github.com/grigoriosdimopoulos/o-agios-nektarios-mou/releases/new>,
+<https://github.com/grigoriosdimopoulos/o-agios-nektarios-mou/actions/workflows/release.yml>
+(**Run workflow**),
 εγκατέστησέ την, δοκίμασε ξανά — και **βγάλε στιγμιότυπο το μικρό κείμενο κάτω
 από το κόκκινο μήνυμα**. Λέει ποιο πακέτο, ποιο SHA-1 και τι ακριβώς απάντησε
 το σύστημα. Με αυτό, η αιτία βρίσκεται σε δέκα δευτερόλεπτα.
