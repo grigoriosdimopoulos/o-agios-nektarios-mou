@@ -1,0 +1,47 @@
+name: Τι αποτυπώματα είναι δηλωμένα
+
+# Ρωτάει το ίδιο το Firebase ποια πιστοποιητικά είναι δηλωμένα, σε ποια
+# εφαρμογή, και αν είναι SHA-1 ή SHA-256.
+#
+# Υπάρχει επειδή η ερώτηση «είναι δηλωμένο το αποτύπωμα;» απαντιόταν μέχρι τώρα
+# κοιτώντας το google-services.json — που περιέχει **και τις δύο** εφαρμογές,
+# οπότε μια αναζήτηση κειμένου το βρίσκει είτε ανήκει στη σωστή είτε όχι. Αυτό
+# εδώ διαβάζει την πηγή, ανά εφαρμογή, και δεν αφήνει περιθώριο παρανόησης.
+#
+# Δεν χρειάζεται build, δεν χρειάζεται συσκευή, δεν χρειάζεται να μπει κανείς
+# σε καμία κονσόλα. Μόνο Run workflow.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --quiet google-auth requests
+
+      - name: Ρώτα το Firebase
+        env:
+          SA: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+        run: |
+          set -euo pipefail
+          if [ -z "$SA" ]; then
+            echo "::error::Λείπει το secret FIREBASE_SERVICE_ACCOUNT."
+            exit 1
+          fi
+          printf '%s' "$SA" > "$RUNNER_TEMP/sa.json"
+          python3 "$GITHUB_WORKSPACE/.github/scripts/list_fingerprints.py" \
+            "$RUNNER_TEMP/sa.json" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Καθάρισμα
+        if: always()
+        run: rm -f "$RUNNER_TEMP/sa.json"
